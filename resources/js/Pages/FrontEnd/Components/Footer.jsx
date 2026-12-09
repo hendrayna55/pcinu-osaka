@@ -1,86 +1,70 @@
 import { useLanguage } from '@/Contexts/LanguageContext';
-import { PcinuEmblem } from '@/Icons';
 
 export default function Footer() {
     const { copy } = useLanguage();
 
     return (
-        <footer className="mt-24 bg-[#006838] text-white dark:bg-[#005C28] lg:mt-40">
-            <div className="pcinu-container py-16">
+        <footer className="pcinu-footer text-white">
+            <div className="pcinu-container pcinu-footer-content py-16 lg:py-20">
                 <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
-                    {/* Kolom 1: Brand Emblem & Nama Cabang */}
                     <div className="md:col-span-5">
                         <a
                             href="#beranda"
-                            className="inline-flex items-center gap-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E4C05E]"
+                            className="inline-flex flex-col items-start gap-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E4C05E]"
                         >
-                            <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-white p-1.5">
-                                <PcinuEmblem className="h-11 w-11" />
+                            <span className="pcinu-footer-logo">
+                                <img
+                                    src="/website-resource/images/pcinu-jepang-flag.png"
+                                    alt={copy.brand.name}
+                                    className="w-40"
+                                />
                             </span>
-                            <div>
-                                <p className="text-[20px] font-extrabold tracking-tight text-white">
+                            <div className="max-w-sm">
+                                <p className="text-2xl font-extrabold tracking-tight text-white">
                                     {copy.brand.name}
                                 </p>
-                                <p className="text-[14px] text-[#D5E8DA]">
+                                <p className="mt-1 text-sm leading-relaxed text-white/75">
                                     {copy.brand.footerTitle}
                                 </p>
                             </div>
                         </a>
-
-                        {/* Notasi Warna Resmi NU */}
-                        <div className="mt-6 flex flex-wrap items-center gap-2 text-[12px] text-[#D5E8DA]">
-                            <span className="inline-flex items-center gap-1.5">
-                                <span className="h-3 w-3 border border-white/60 bg-[#FFFFFF]" />
-                                Putih #FFFFFF
-                            </span>
-                            <span className="inline-flex items-center gap-1.5">
-                                <span className="h-3 w-3 border border-white/60 bg-[#006838]" />
-                                Hijau #006838
-                            </span>
-                            <span className="inline-flex items-center gap-1.5">
-                                <span className="h-3 w-3 border border-white/60 bg-[#E4C05E]" />
-                                Emas #E4C05E
-                            </span>
-                            <span className="inline-flex items-center gap-1.5">
-                                <span className="h-3 w-3 border border-white/60 bg-[#8B5E3C]" />
-                                Cokelat #8B5E3C
-                            </span>
-                        </div>
+                        <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/70">
+                            {copy.footer.copyrightRight}
+                        </p>
                     </div>
 
-                    {/* Kolom 2: Ikuti kami */}
                     <div className="md:col-span-3">
-                        <h2 className="pcinu-heading-xs text-[#D5E8DA]">
+                        <h2 className="text-sm font-extrabold uppercase tracking-[0.16em] text-[#F0D47E]">
                             {copy.footer.followHeading}
                         </h2>
-                        <ul className="mt-4 space-y-2.5">
+                        <ul className="mt-5 space-y-3">
                             {copy.footer.socials.map((item) => (
                                 <li key={item.label}>
                                     <a
                                         href={item.href}
                                         target="_blank"
                                         rel="noreferrer"
-                                        className="inline-block text-[17px] font-medium text-white underline-offset-4 hover:underline"
+                                        className="pcinu-footer-link text-base font-semibold"
                                     >
                                         {item.label}
+                                        <span aria-hidden="true">↗</span>
                                     </a>
                                 </li>
                             ))}
                         </ul>
                     </div>
 
-                    {/* Kolom 3: Tautan (2 sub-kolom) */}
                     <div className="md:col-span-4">
-                        <h2 className="pcinu-heading-xs text-[#D5E8DA]">
+                        <h2 className="text-sm font-extrabold uppercase tracking-[0.16em] text-[#F0D47E]">
                             {copy.footer.linksHeading}
                         </h2>
-                        <div className="mt-4 grid grid-cols-2 gap-x-8 gap-y-2.5">
+                        <div className="mt-5 grid grid-cols-2 gap-x-8 gap-y-3">
                             <ul className="space-y-2.5">
                                 {copy.footer.linksColA.map((link) => (
                                     <li key={link.label}>
                                         <a
                                             href={link.href}
-                                            className="inline-block text-[17px] font-medium text-white underline-offset-4 hover:underline"
+                                            className="pcinu-footer-link text-sm font-medium"
                                         >
                                             {link.label}
                                         </a>
@@ -92,7 +76,7 @@ export default function Footer() {
                                     <li key={link.label}>
                                         <a
                                             href={link.href}
-                                            className="inline-block text-[17px] font-medium text-white underline-offset-4 hover:underline"
+                                            className="pcinu-footer-link text-sm font-medium"
                                         >
                                             {link.label}
                                         </a>
@@ -104,11 +88,20 @@ export default function Footer() {
                 </div>
             </div>
 
-            {/* Bottom Copyright Bar */}
-            <div className="bg-[#00471F] py-4 text-[14px] text-[#D5E8DA]">
-                <div className="pcinu-container flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+            <div className="pcinu-footer-bottom py-5 text-sm text-white/70">
+                <div className="pcinu-container flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
                     <p>{copy.footer.copyrightLeft}</p>
-                    <p>{copy.footer.copyrightRight}</p>
+                    <p className="font-semibold text-white">
+                        Developed by{' '}
+                        <a
+                            href="https://kenjipedia.com"
+                            target="_blank"
+                            rel="noreferrer"
+                            className="underline decoration-[#E4C05E] underline-offset-4 hover:text-[#F0D47E]"
+                        >
+                            Kenjipedia
+                        </a>
+                    </p>
                 </div>
             </div>
         </footer>

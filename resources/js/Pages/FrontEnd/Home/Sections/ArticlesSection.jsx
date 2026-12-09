@@ -1,6 +1,6 @@
 import { useLanguage } from '@/Contexts/LanguageContext';
 import { FALLBACK_IMAGE } from '@/Data/media';
-import { ArrowRightIcon } from '@/Icons';
+import { ArrowRightIconFront } from '@/Icons';
 import { formatDate } from '@/Utils/formatters';
 
 export default function ArticlesSection() {
@@ -76,7 +76,7 @@ export default function ArticlesSection() {
                                         className="pcinu-link font-semibold text-white hover:text-[#E4C05E]"
                                     >
                                         <span>{copy.articles.readLabel}</span>
-                                        <ArrowRightIcon className="h-4 w-4" />
+                                        <ArrowRightIconFront className="h-4 w-4" />
                                     </a>
                                 </div>
                             </div>

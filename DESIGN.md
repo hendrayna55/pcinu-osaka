@@ -9,8 +9,8 @@ description: |
   hijau dan putih dengan notasi warna resmi (Putih, Hijau, Emas, dan Cokelat) serta permukaan
   off-white yang lembut untuk membangun rasa kepercayaan, keanggunan, dan otoritas kelembagaan.
   Tipografi menggunakan sans-serif geometris (Plus Jakarta Sans) dengan pengaturan tracking dan
-  bobot huruf yang cermat. Interaksi mengandalkan transformasi halus dan pergeseran warna tanpa
-  bayangan berlebihan, memprioritaskan keterusterangan di atas ornamen.
+  bobot huruf yang cermat. Tampilan saat ini memadukan navbar kaca mengambang, kartu membulat,
+  aksen motif Jepang yang halus, dan palet Islami NU yang konsisten pada mode terang maupun gelap.
 source:
   url: "https://pcinujepang.org/"
   pagesAnalyzed: 1
@@ -167,12 +167,12 @@ themes:
     focusRing: "#14231B"
     elevation: shadow
   dark:
-    bg: "#0F1011"
-    surface: "#0F1010"
-    surfaceRaised: "#222323"
-    text: "#FFFFFF"
-    textMuted: "#D5E8DA"
-    border: "#6B756E"
+    bg: "#17231E"
+    surface: "#1C2B24"
+    surfaceRaised: "#202F28"
+    text: "#F6F1E5"
+    textMuted: "#C1D0C4"
+    border: "rgba(190, 204, 190, 0.2)"
     accent: "#417157"
     accentFg: "#FFFFFF"
     focusRing: "#14231B"
@@ -322,8 +322,8 @@ Sistem desain PCINU Osaka mengusung estetika institusional modern yang berlandas
 **Karakteristik Utama**
 - Tipografi sans-serif geometris yang tegas dengan *negative tracking* khas pada ukuran *display*
 - Palet utama **Hijau dan Putih** khas Nahdlatul Ulama dengan kontras tinggi demi aksesibilitas, diperkaya aksen Emas dan Cokelat
-- Tombol berbentuk kapsul (*pill*) dan kartu bersudut tajam untuk estetika modern yang bersih
-- Kedalaman minimal—tanpa *drop shadow*; teknik *color-blocking* menciptakan hierarki visual
+- Tombol berbentuk kapsul (*pill*), kartu membulat, dan navbar kaca mengambang
+- Kedalaman lembut melalui *color-blocking*, bayangan terukur, dan latar transparan ber-*blur*
 - Ruang kosong (*whitespace*) yang lega dan sistem jarak berbasis ritme
 - Interaksi berbasis transformasi (*scale*, *translate*, *rotate*) untuk umpan balik yang ringan
 
@@ -539,9 +539,9 @@ Ruang kosong bersifat fungsional dan berirama. Sistem ini menerapkan celah yang 
 **Radius khusus per komponen:**
 - Tombol (utama): `{rounded.full}` (9999px)
 - Tombol terisi (asimetris): `0px 999px 999px 0px` (hanya sisi kanan)
-- Tombol terisi besar: `{rounded.none}` (0px)
-- Kartu: `{rounded.none}` (0px)
-- Gambar: `{rounded.none}` (0px)
+- Tombol terisi besar: `{rounded.full}` (9999px)
+- Kartu: `22px`
+- Gambar: mengikuti radius kartu induk
 
 ### Ketebalan Garis Tepi (Border Widths)
 
@@ -551,12 +551,12 @@ Ruang kosong bersifat fungsional dan berirama. Sistem ini menerapkan celah yang 
 
 | Tingkat | Perlakuan | Penggunaan |
 |---|---|---|
-| Datar (*Flat*) | Tanpa bayangan; hanya *color-blocking* | Kartu, bagian halaman, teks isi |
-| Angkat Interaktif (*Interactive Lift*) | `transform: scale(1.04)` | *Hover* pada kartu; penekanan dekoratif |
+| Datar (*Flat*) | Permukaan warna dengan bayangan lembut terukur | Bagian halaman dan teks isi |
+| Angkat Interaktif (*Interactive Lift*) | `translateY(-4px)` dan bayangan | *Hover* pada kartu |
 | Umpan Balik Tekan (*Press Feedback*) | `transform: scale(0.97)` | Status aktif tombol; respons taktil |
 
 **Filosofi Bayangan:**
-Sistem ini menggunakan teknik ***color-blocking*** alih-alih bayangan untuk menciptakan kedalaman. Seluruh permukaan dirender datar tanpa *drop shadow* (`box-shadow: none`). Elevasi lahir semata-mata dari kontras warna latar—permukaan putih utama (`#FFFFFF`) tampak "terangkat" di atas latar hijau NU (`#006838`) atau aksen gelap (`#14231B`), dan begitu pula sebaliknya. Interaktivitas ditunjukkan melalui transformasi (*scale*, *translate*, *rotate*), bukan melalui bayangan.
+Sistem menggunakan *color-blocking* dan bayangan lembut untuk membangun hierarki tanpa mengurangi keterbacaan. Permukaan mode gelap memakai hijau arang (`#17231E`) dan hijau teduh (`#1C2B24`), bukan hitam pekat. Interaksi kartu memakai *lift* ringan; kontrol tema dan kembali ke atas tampil sebagai tombol mengambang ber-*blur*.
 
 **Lapisan Gradien (kedalaman dekoratif):**
 - Bagian Hero: `linear-gradient(rgba(10, 18, 14, 0), rgba(10, 18, 14, 0.8) 40%)` — menggelapkan gambar dari transparan di atas menjadi pekat 80% di bawah pada rentang 40% jarak, menjaga keterbacaan teks putih di atas foto
@@ -576,8 +576,8 @@ Sistem ini menggunakan teknik ***color-blocking*** alih-alih bayangan untuk menc
 - Gunakan `{colors.accent}` (`#14231B`) sebagai jangkar merek sekunder untuk kedalaman dan stabilitas visual
 
 ### Hindari (Don't)
-- Jangan menambahkan *drop shadow* atau efek *blur*; sistem ini datar dan berbasis blok warna
-- Jangan menggunakan sudut membulat (*rounded corners*) pada permukaan kartu atau gambar; pertahankan ketajaman sudut (`0px`)
+- Gunakan *drop shadow* dan efek *blur* secara terukur hanya untuk elemen mengambang
+- Gunakan radius konsisten pada kartu dan gambar; hindari sudut tajam yang tidak disengaja
 - Jangan mengurangi *padding* horizontal bagian di bawah 19px pada tampilan seluler
 - Jangan menerapkan *letter-spacing* negatif pada teks isi (*body*) maupun navigasi; *negative tracking* hanya untuk ukuran *display*
 - Jangan mencampur font serif dan sans-serif; Plus Jakarta Sans adalah satu-satunya jenis huruf yang digunakan
@@ -631,9 +631,9 @@ Ukuran target sentuh minimum adalah **48px** (setara tinggi tombol utama) dan be
 
 1. **Fondasi Tipografi:** Seluruh teks menggunakan Plus Jakarta Sans Variable (tanpa cadangan serif). Skala *display* (60–144px) memakai *negative letter-spacing* (-1.5px hingga -6.48px); teks isi dan navigasi tetap 0px. *Line-height* menyempit di atas 24px dan melebar di bawahnya.
 
-2. **Color Blocking, Bukan Bayangan:** Semua permukaan datar (`box-shadow: none`). Kedalaman dibentuk dari kontras warna latar antara Putih (`#FFFFFF`), Hijau NU (`#006838`), dan Arang Hijau (`#14231B`). Bagian *hero* memakai lapisan `linear-gradient` (`rgba(10, 18, 14, 0) → rgba(10, 18, 14, 0.8)`) untuk menjaga keterbacaan.
+2. **Color Blocking dan Elevasi:** Permukaan memakai kontras warna, dengan bayangan dan *blur* lembut pada navigasi serta kontrol mengambang. Mode gelap menggunakan hijau arang (`#17231E`) dan hijau teduh (`#1C2B24`), bukan hitam pekat.
 
-3. **Bentuk Tombol:** Tombol utama membulat penuh (`border-radius: 9999px`); tombol terisi bersudut tajam (`0px`) atau membulat asimetris (`0px 999px 999px 0px`). Jangan mencampur radius berbeda pada varian tombol yang sama.
+3. **Bentuk Tombol dan Kartu:** Tombol utama membulat penuh (`border-radius: 9999px`); kartu dan gambar memakai radius konsisten `22px`.
 
 4. **Ritme Jarak (*Spacing*):** Satuan dasar adalah 8px. Gunakan `{spacing.md}` (16px) sebagai *padding* komponen standar; perluas ke `{spacing.lg}` (24px), `{spacing.xl}` (32px), atau `{spacing.section}` (64px) untuk pemisah bagian. Pertahankan *padding* horizontal 19–40px sesuai ukuran viewport.
 
@@ -649,7 +649,7 @@ Ukuran target sentuh minimum adalah **48px** (setara tinggi tombol utama) dan be
 - **Integrasi notasi warna resmi ke dalam token referensi:** Notasi warna resmi NU (Putih `#FFFFFF`, Hijau `#006838`, Emas `#E4C05E`, dan Cokelat `#8B5E3C`) telah ditambahkan ke dalam sistem ini untuk PCINU Osaka. Sementara itu, warna hijau referensi hasil ekstraksi awal dari PCINU Jepang (`#005C28` dan `#007433`) tetap dipertahankan sebagai variasi hijau dekoratif apabila diperlukan.
 - **Status interaksi terdokumentasi sebagian:** Ekstraksi awal mencatat status *hover*, *active*, *focus*, dan *focus-visible* pada elemen tertentu (tombol, tautan, input, kartu, lencana, navigasi, dan lainnya). Namun, status *disabled*, *loading*, *error*, dan *success* belum terukur pada halaman referensi.
 - **Hanya satu halaman referensi yang dianalisis:** Data dasar diekstraksi hanya dari halaman beranda (`https://pcinujepang.org/`). Halaman internal (Tentang Kami, Berita, Artikel, Lembaga & Banom, MWCINU) serta status pengiriman formulir belum dianalisis dan mungkin membutuhkan pola komponen tambahan untuk PCINU Osaka.
-- **Bayangan dan elevasi:** Sistem ini mengandalkan *color-blocking* tanpa bayangan. Jika desain mendatang membutuhkan bayangan berlapis atau efek kabur (*blur*), pola tersebut belum tersedia dalam dokumen ini.
-- **Mode gelap/terang (*Dark/light mode*):** Hanya satu tema produksi utama yang terukur dari situs referensi. Palet mode gelap (*dark mode*) alternatif belum didefinisikan secara penuh untuk komponen spesifik NU Osaka.
+- **Bayangan dan elevasi:** Implementasi kini memakai bayangan lembut dan *blur* terukur untuk navigasi serta kontrol mengambang.
+- **Mode gelap/terang (*Dark/light mode*):** Mode gelap menggunakan palet hijau arang dan permukaan teduh, dengan warna teks hangat agar tetap nyaman dibaca.
 - **Durasi dan kurva animasi:** Durasi transisi dan kurva *easing* (`ease-in-out`, `cubic-bezier`, dll.) tidak terekstrak dari sumber. Dokumen ini mencatat jenis transformasi (*scale*, *translate*, *rotate*), sedangkan kecepatan animasinya perlu ditentukan saat implementasi CSS.
 - **Token aksesibilitas:** Rasio kontras minimum, tingkat WCAG, dan palet ramah buta warna belum diuji secara menyeluruh pada seluruh kombinasi aksen (terutama kombinasi teks di atas Kuning Emas `#E4C05E` atau Cokelat `#8B5E3C`). Meskipun demikian, kombinasi utama **Putih (`#FFFFFF`)** dan **Hijau NU (`#006838`)** memiliki rasio kontras yang kuat (~6,9:1).

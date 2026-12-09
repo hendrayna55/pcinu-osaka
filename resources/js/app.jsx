@@ -5,6 +5,7 @@ import { createInertiaApp } from '@inertiajs/react';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { createRoot } from 'react-dom/client';
 import AlertViewport from './Components/AlertViewport';
+import BackToTop from './Components/BackToTop';
 import ThemeToggle from './Components/ThemeToggle';
 import { AlertProvider } from './Contexts/AlertContext';
 import { LanguageProvider } from './Contexts/LanguageContext';
@@ -27,7 +28,10 @@ const pageModules = import.meta.glob([
 ]);
 
 createInertiaApp({
-    title: (title) => (title.includes(appName) ? title : `${title} - ${appName}`),
+    title: (title) =>
+        title.includes(appName) || title.includes('PCINU Osaka')
+            ? title
+            : `${title} - ${appName}`,
     resolve: (name) => resolvePageComponent(`./Pages/${name}.jsx`, pageModules),
     setup({ el, App, props }) {
         const root = createRoot(el);
@@ -38,6 +42,7 @@ createInertiaApp({
                     <ThemeProvider>
                         <>
                             <App {...props} />
+                            <BackToTop />
                             <ThemeToggle />
                             <AlertViewport />
                         </>

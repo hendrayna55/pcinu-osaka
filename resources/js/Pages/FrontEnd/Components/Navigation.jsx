@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { useLanguage } from '@/Contexts/LanguageContext';
 import {
-    ChevronDownIcon,
-    CloseIcon,
+    ChevronDownIconFront,
+    CloseIconFront,
     MenuIcon,
     PcinuEmblem,
     SearchIcon,
@@ -42,8 +42,9 @@ export default function Navigation({
                         href="#beranda"
                         className="inline-flex items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E4C05E]"
                     >
-                        <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white p-1">
-                            <PcinuEmblem className="h-9 w-9" />
+                        <span className="inline-flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-white p-1">
+                            {/* <PcinuEmblem className="h-9 w-9" /> */}
+                            <img src="/website-resource/images/nu-logo.svg" alt="PCINU Emblem" className="w-60" />
                         </span>
                         <span className="leading-tight">
                             <span className="block text-[17px] font-extrabold tracking-tight text-white">
@@ -88,11 +89,10 @@ export default function Navigation({
                                         type="button"
                                         onClick={() => setLocale(item.code)}
                                         aria-pressed={active}
-                                        className={`h-8 rounded-full px-2.5 text-[12px] font-bold transition-colors ${
-                                            active
+                                        className={`h-8 rounded-full px-2.5 text-[12px] font-bold transition-colors ${active
                                                 ? 'bg-white text-[#00471F]'
                                                 : 'text-white/85 hover:text-white'
-                                        }`}
+                                            }`}
                                     >
                                         {item.label}
                                     </button>
@@ -112,11 +112,10 @@ export default function Navigation({
                                         type="button"
                                         onClick={() => setLocale(item.code)}
                                         aria-pressed={active}
-                                        className={`h-8 rounded-full px-2 text-[11px] font-bold ${
-                                            active
+                                        className={`h-8 rounded-full px-2 text-[11px] font-bold ${active
                                                 ? 'bg-white text-[#00471F]'
                                                 : 'text-white/85'
-                                        }`}
+                                            }`}
                                     >
                                         {item.label}
                                     </button>
@@ -131,7 +130,7 @@ export default function Navigation({
                             aria-label={copy.nav.menuToggleLabel}
                             className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/35 bg-[#14231B]/60 text-white"
                         >
-                            {mobileOpen ? <CloseIcon /> : <MenuIcon />}
+                            {mobileOpen ? <CloseIconFront /> : <MenuIcon />}
                         </button>
                     </div>
                 </div>
@@ -150,17 +149,16 @@ export default function Navigation({
                             >
                                 <span>{item.label}</span>
                                 {item.children?.length > 0 && (
-                                    <ChevronDownIcon className="pcinu-nav-chevron h-3.5 w-3.5 opacity-90" />
+                                    <ChevronDownIconFront className="pcinu-nav-chevron h-3.5 w-3.5 opacity-90" />
                                 )}
                             </a>
 
                             {item.children?.length > 0 && (
                                 <div
-                                    className={`invisible absolute left-0 top-full z-40 border border-[#6B756E]/25 bg-white p-3 text-[#14231B] opacity-0 transition-opacity duration-150 group-hover:visible group-hover:opacity-100 ${
-                                        item.columns === 2
+                                    className={`invisible absolute left-0 top-full z-40 border border-[#6B756E]/25 bg-white p-3 text-[#14231B] opacity-0 transition-opacity duration-150 group-hover:visible group-hover:opacity-100 ${item.columns === 2
                                             ? 'w-[420px]'
                                             : 'w-[240px]'
-                                    }`}
+                                        }`}
                                 >
                                     <ul
                                         className={

@@ -1,6 +1,6 @@
 import { useLanguage } from '@/Contexts/LanguageContext';
 import { FALLBACK_IMAGE } from '@/Data/media';
-import { ArrowRightIcon } from '@/Icons';
+import { ArrowRightIconFront } from '@/Icons';
 import { formatDate } from '@/Utils/formatters';
 
 export default function NewsSection() {
@@ -8,17 +8,24 @@ export default function NewsSection() {
     const { featured, items } = copy.latestNews;
 
     return (
-        <section id="kabar-terbaru" className="pcinu-home-section">
+        <section id="kabar-terbaru" className="pcinu-home-section pb-16 lg:pb-20">
             <div className="pcinu-container">
-                <h2 className="pcinu-section-title text-[#14231B] dark:text-white" data-animate>
-                    {copy.latestNews.heading}
-                </h2>
+                <div className="mb-9 flex flex-wrap items-end justify-between gap-5" data-animate>
+                    <div>
+                        <p className="pcinu-eyebrow">{copy.latestNews.eyebrow}</p>
+                        <h2 className="pcinu-section-title mt-3 text-[var(--surface-text)]">
+                            {copy.latestNews.heading}
+                        </h2>
+                    </div>
+                    <a href="#kegiatan-osaka" className="pcinu-editorial-link">
+                        <span>{copy.latestNews.moreLink}</span>
+                        <ArrowRightIconFront className="h-4 w-4" />
+                    </a>
+                </div>
 
-                {/* 12-Col Asymmetric Split: 7 Cols Featured (4:3) + 5 Cols 3 Stacked Compact Cards */}
-                <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12" data-animate>
-                    {/* Featured Photo Overlay Card */}
-                    <article className="pcinu-sharp-card group relative overflow-hidden bg-[#14231B] lg:col-span-7">
-                        <a href="#tulisan-sebelumnya" className="block aspect-[4/3] w-full overflow-hidden">
+                <div className="pcinu-news-layout grid gap-5 lg:grid-cols-12" data-animate>
+                    <article className="pcinu-news-feature lg:col-span-7">
+                        <div className="pcinu-news-feature-media">
                             <img
                                 src={featured.image}
                                 alt={featured.title}
@@ -27,32 +34,28 @@ export default function NewsSection() {
                                 }}
                                 className="pcinu-card-media h-full w-full object-cover"
                             />
-                            <div
-                                aria-hidden="true"
-                                className="absolute inset-0 bg-gradient-to-t from-[#0A120E]/90 via-[#0A120E]/35 to-transparent"
-                            />
+                            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#0A120E]/90 via-[#0A120E]/30 to-transparent" />
                             <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
-                                <p className="pcinu-meta text-[#D5E8DA]">
+                                <p className="pcinu-news-meta">
                                     {formatDate(featured.date, locale)} · {featured.category}
                                 </p>
-                                <h3 className="pcinu-heading-sm mt-2 text-white group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">
+                                <h3 className="pcinu-news-feature-title mt-2">
                                     {featured.title}
                                 </h3>
                             </div>
-                        </a>
+                        </div>
                     </article>
 
-                    {/* 3 Stacked Compact Horizontal Cards */}
-                    <div className="flex flex-col justify-between gap-6 lg:col-span-5">
+                    <div
+                        className="pcinu-news-list grid gap-4 lg:col-span-5 lg:grid-cols-1"
+                        style={{ '--news-items-count': items.length || 1 }}
+                    >
                         {items.map((item) => (
                             <article
                                 key={item.title}
-                                className="pcinu-sharp-card group grid grid-cols-12 items-start gap-4 border-b border-[#6B756E]/25 pb-6 last:border-b-0 last:pb-0"
+                                className="pcinu-news-item"
                             >
-                                <a
-                                    href="#tulisan-sebelumnya"
-                                    className="col-span-4 block aspect-[3/2] overflow-hidden bg-[#14231B]"
-                                >
+                                <div className="pcinu-news-item-image">
                                     <img
                                         src={item.image}
                                         alt={item.title}
@@ -61,31 +64,19 @@ export default function NewsSection() {
                                         }}
                                         className="pcinu-card-media h-full w-full object-cover"
                                     />
-                                </a>
+                                </div>
 
-                                <div className="col-span-8">
-                                    <h3 className="pcinu-heading-xs text-[#14231B] dark:text-white">
-                                        <a
-                                            href="#tulisan-sebelumnya"
-                                            className="hover:text-[#006838] hover:underline hover:decoration-2 hover:underline-offset-4 dark:hover:text-[#E4C05E]"
-                                        >
-                                            {item.title}
-                                        </a>
-                                    </h3>
-                                    <p className="pcinu-meta mt-2 text-[#4F5C54] dark:text-[#D5E8DA]">
+                                <div className="pcinu-news-item-content">
+                                    <p className="pcinu-news-item-meta">
                                         {formatDate(item.date, locale)} · {item.category}
                                     </p>
+                                    <h3 className="pcinu-heading-xs text-[var(--surface-text)]">
+                                        {item.title}
+                                    </h3>
                                 </div>
                             </article>
                         ))}
                     </div>
-                </div>
-
-                <div className="mt-8" data-animate>
-                    <a href="#tulisan-sebelumnya" className="pcinu-editorial-link">
-                        <span>{copy.latestNews.moreLink}</span>
-                        <ArrowRightIcon className="h-4 w-4" />
-                    </a>
                 </div>
             </div>
         </section>

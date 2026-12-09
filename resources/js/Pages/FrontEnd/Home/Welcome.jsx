@@ -5,7 +5,7 @@ import FrontEndLayout from '@/Layouts/FrontEndLayout';
 import { useHomepageAnimations } from '@/Pages/FrontEnd/Hooks/useHomepageAnimations';
 import ArchiveSection from '@/Pages/FrontEnd/Home/Sections/ArchiveSection';
 import CategoriesSection from '@/Pages/FrontEnd/Home/Sections/CategoriesSection';
-import DonationSection from '@/Pages/FrontEnd/Home/Sections/DonationSection';
+import AboutSection from '@/Pages/FrontEnd/Home/Sections/AboutSection';
 import FellowshipSection from '@/Pages/FrontEnd/Home/Sections/FellowshipSection';
 import HeroSection from '@/Pages/FrontEnd/Home/Sections/HeroSection';
 import NewsSection from '@/Pages/FrontEnd/Home/Sections/NewsSection';
@@ -32,16 +32,16 @@ export default function Welcome({ auth, canLogin = false }) {
                 canLogin={canLogin}
             >
                 <HeroSection />
+                <AboutSection />
                 <NewsSection />
                 <TriptychSection />
                 <RegionsSection />
                 <FellowshipSection />
-                <CategoriesSection />
+                {/* <CategoriesSection /> */}
                 <ArchiveSection
                     searchQuery={searchQuery}
                     onClearSearch={() => setSearchQuery('')}
                 />
-                <DonationSection />
             </FrontEndLayout>
         </>
     );

@@ -1,93 +1,57 @@
 import { useLanguage } from '@/Contexts/LanguageContext';
-import { FALLBACK_IMAGE } from '@/Data/media';
+import { MEDIA } from '@/Data/media';
 
 export default function AboutSection() {
     const { copy } = useLanguage();
 
     return (
-        <section
-            id="tentang-kami"
-            className="bg-[#F3F5F1] py-16 text-[#14231B] dark:bg-[#0F1011] dark:text-white lg:py-20"
-        >
+        <section id="tentang-osaka" className="pcinu-home-section">
             <div className="pcinu-container">
-                <div className="pcinu-grid-6 items-start gap-y-10">
-                    {/* Kolom Kiri: Pengantar & Gambar */}
-                    <div className="lg:col-span-3" data-animate>
-                        <p className="text-[14px] font-bold uppercase tracking-widest text-[#006838] dark:text-[#E4C05E]">
-                            {copy.about.eyebrow}
-                        </p>
-                        <h2 className="pcinu-display-xl mt-3 text-[#14231B] dark:text-white">
+                <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-14" data-animate>
+                    <figure className="pcinu-about-visual relative m-0 overflow-hidden lg:col-span-6">
+                        <img
+                            src={MEDIA.heroSlides[1]}
+                            alt={copy.about.imageAlt}
+                            className="h-full min-h-[320px] w-full object-cover sm:min-h-[440px]"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#0A120E]/85 via-transparent to-transparent" />
+                        <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 text-white sm:p-8">
+                            <span className="text-sm font-semibold tracking-[0.18em]">
+                                OSAKA, JAPAN
+                            </span>
+                            <span aria-hidden="true" className="font-serif text-5xl text-[#E4C05E]">
+                                大阪
+                            </span>
+                        </figcaption>
+                    </figure>
+
+                    <div className="lg:col-span-6">
+                        <p className="pcinu-eyebrow">{copy.about.eyebrow}</p>
+                        <h2 className="pcinu-section-title mt-3 max-w-2xl text-[var(--surface-text)]">
                             {copy.about.title}
                         </h2>
-                        <p className="pcinu-body-lg mt-6 max-w-2xl text-[#4F5C54] dark:text-[#D5E8DA]">
+                        <p className="pcinu-body-lg mt-5 max-w-2xl text-[var(--surface-text-muted)]">
                             {copy.about.lead}
                         </p>
 
-                        {/* Bar Statistik Color-Blocking */}
-                        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
-                            {copy.about.stats.map((stat, idx) => (
-                                <div
-                                    key={stat.label}
-                                    className={`p-5 ${
-                                        idx === 0
-                                            ? 'bg-[#006838] text-white'
-                                            : idx === 1
-                                              ? 'bg-[#14231B] text-white dark:bg-[#1E3328]'
-                                              : 'border border-[#6B756E] bg-white text-[#14231B] dark:bg-[#14231B] dark:text-white'
-                                    }`}
-                                >
-                                    <p className="text-[28px] font-extrabold tracking-tight">
-                                        {stat.value}
-                                    </p>
-                                    <p
-                                        className={`mt-1 text-[14px] ${
-                                            idx < 2
-                                                ? 'text-[#D5E8DA]'
-                                                : 'text-[#4F5C54] dark:text-[#D5E8DA]'
-                                        }`}
-                                    >
-                                        {stat.label}
-                                    </p>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-
-                    {/* Kolom Kanan: Foto & 4 Sorotan Sub-Menu Tentang Kami */}
-                    <div className="space-y-6 lg:col-span-3" data-animate>
-                        <div className="overflow-hidden border border-[#6B756E]/30 bg-[#14231B]">
-                            <img
-                                src={copy.about.image}
-                                alt={copy.about.imageAlt}
-                                onError={(e) => {
-                                    e.currentTarget.src = FALLBACK_IMAGE;
-                                }}
-                                className="aspect-[16/9] w-full object-cover"
-                            />
-                        </div>
-
-                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                            {copy.about.highlights.map((item, idx) => (
+                        <div className="mt-7 grid gap-3 sm:grid-cols-3">
+                            {copy.about.pillars.map((pillar, index) => (
                                 <article
-                                    key={item.title}
-                                    className="pcinu-card border border-[#6B756E]/30 bg-white p-6 dark:border-[#6B756E] dark:bg-[#14231B]"
+                                    key={pillar.title}
+                                    className="pcinu-about-pillar"
                                 >
-                                    <span
-                                        className="mb-3 inline-block h-1.5 w-10"
-                                        style={{
-                                            backgroundColor:
-                                                idx % 2 === 0 ? '#006838' : '#8B5E3C',
-                                        }}
-                                    />
-                                    <h3 className="pcinu-heading-xs text-[#14231B] dark:text-white">
-                                        {item.title}
-                                    </h3>
-                                    <p className="mt-2 text-[15px] leading-relaxed text-[#4F5C54] dark:text-[#D5E8DA]">
-                                        {item.description}
-                                    </p>
+                                    <span className="pcinu-about-pillar-number">
+                                        0{index + 1}
+                                    </span>
+                                    <h3>{pillar.title}</h3>
+                                    <p>{pillar.description}</p>
                                 </article>
                             ))}
                         </div>
+
+                        <p className="mt-6 border-l-2 border-[#E4C05E] pl-4 text-sm font-semibold leading-relaxed text-[var(--surface-text)]">
+                            {copy.about.note}
+                        </p>
                     </div>
                 </div>
             </div>

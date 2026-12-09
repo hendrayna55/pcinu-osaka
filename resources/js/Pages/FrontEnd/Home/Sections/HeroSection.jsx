@@ -67,7 +67,7 @@ export default function HeroSection() {
                             </a>
 
                             <a
-                                href="#jelajahi-kategori"
+                                href="#tentang-osaka"
                                 className="inline-flex min-h-[48px] items-center text-[17px] font-bold text-white underline decoration-2 underline-offset-[0.25em] transition-colors hover:text-[#E4C05E]"
                             >
                                 {copy.hero.secondaryCta}

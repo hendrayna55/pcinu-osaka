@@ -1,4 +1,5 @@
 import { useTheme } from '@/Contexts/ThemeContext';
+import { useLanguage } from '@/Contexts/LanguageContext';
 
 const positionClasses = {
     'top-left': 'left-4 top-4',
@@ -9,8 +10,14 @@ const positionClasses = {
 
 export default function ThemeToggle({ position = 'bottom-right' }) {
     const { theme, toggleTheme } = useTheme();
+    const { locale } = useLanguage();
     const targetTheme = theme === 'light' ? 'dark' : 'light';
     const positionClassName = positionClasses[position];
+    const targetThemeLabel = {
+        id: targetTheme === 'dark' ? 'gelap' : 'terang',
+        en: targetTheme === 'dark' ? 'dark' : 'light',
+        ja: targetTheme === 'dark' ? 'ダーク' : 'ライト',
+    }[locale];
 
     if (!positionClassName) {
         throw new Error(
@@ -22,8 +29,14 @@ export default function ThemeToggle({ position = 'bottom-right' }) {
         <button
             type="button"
             onClick={toggleTheme}
-            aria-label={`Beralih ke mode ${targetTheme === 'dark' ? 'gelap' : 'terang'}`}
-            className={`fixed z-50 inline-flex h-11 w-11 items-center justify-center rounded-full border border-blue-100 bg-white/95 text-slate-700 shadow-[0_8px_24px_rgba(27,74,145,0.16)] backdrop-blur transition focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:border-slate-700 dark:bg-slate-900/95 dark:text-slate-200 dark:focus:ring-offset-slate-950 ${positionClassName}`}
+            aria-label={
+                locale === 'ja'
+                    ? `${targetThemeLabel}モードに切り替える`
+                    : locale === 'en'
+                      ? `Switch to ${targetThemeLabel} mode`
+                      : `Beralih ke mode ${targetThemeLabel}`
+            }
+            className={`pcinu-float-control fixed z-50 inline-flex h-11 w-11 items-center justify-center rounded-full ${positionClassName}`}
         >
             <svg
                 aria-hidden="true"
