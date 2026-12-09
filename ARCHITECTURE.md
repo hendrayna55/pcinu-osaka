@@ -1,0 +1,102 @@
+# Architecture — PCINU Osaka Landing Page
+
+## Stack
+
+- Laravel melayani route dan view Inertia.
+- Inertia React 2 + React 18 merender halaman dari Vite.
+- Tailwind tetap tersedia untuk utility; landing page memakai custom properties dan komponen CSS di `resources/css/app.css`.
+
+## Struktur halaman
+
+```text
+resources/js/
+├── app.jsx
+├── bootstrap.js
+│
+├── Components/                     # [GLOBAL] Komponen UI yang dipakai lintas modul
+│   └── ThemeToggle.jsx dll
+│
+├── Contexts/                        # [GLOBAL] State management lintas aplikasi
+│   ├── AlertContext.jsx
+│   ├── LanguageContext.jsx
+│   └── ThemeContext.jsx
+│
+├── Layouts/                         # [GLOBAL] Kerangka halaman utama
+│   ├── GuestLayout.jsx
+│   ├── FrontEndLayout.jsx
+│   └── BackEndLayout.jsx
+│
+├── Data/                            # [GLOBAL] Data statis / multi-bahasa (sebelumnya di folder global/)
+│   ├── en.js
+│   ├── id.js
+│   ├── ja.js
+│   ├── index.js
+│   └── media.js
+│
+├── Hooks/                           # [GLOBAL] Custom hooks lintas aplikasi
+│   └── useTheme.js
+│
+├── Icons/                           # [GLOBAL] Kumpulan SVG / komponen ikon
+│   └── index.jsx
+│
+├── Utils/                           # [GLOBAL] Fungsi pembantu (format tanggal, mata uang, dll.)
+│   └── formatters.js
+│
+└── Pages/                           # Semua halaman Inertia & ekosistem spesifiknya
+    ├── Auth/                        # Khusus halaman autentikasi (hanya file halaman)
+    │   ├── ConfirmPassword.jsx
+    │   ├── ForgotPassword.jsx
+    │   ├── Login.jsx
+    │   ├── Register.jsx
+    │   ├── ResetPassword.jsx
+    │   └── VerifyEmail.jsx
+    │
+    ├── FrontEnd/                    # Ekosistem Publik
+    │   ├── Components/              # Komponen khusus FrontEnd (Navbar, Footer, Card publik)
+    │   │   ├── Navigation.jsx
+    │   │   └── Footer.jsx
+    │   ├── Contexts/                # Context khusus FrontEnd (jika ada)
+    │   ├── Data/                    # Data khusus FrontEnd
+    │   ├── Hooks/                   # Hooks khusus FrontEnd
+    │   │   └── useHomepageAnimations.js
+    │   └── Home/                    # Halaman spesifik
+    │       ├── Welcome.jsx          # Dipanggil Controller: Inertia::render('FrontEnd/Home/Welcome')
+    │       └── Sections/            # Pakai jamak (Sections) agar konsisten dengan Components/Pages
+    │           ├── HeroSection.jsx
+    │           └── NewsSection.jsx dll
+    │
+    └── BackEnd/                     # Ekosistem Admin / Dashboard
+        ├── Components/              # Komponen khusus BackEnd (TopBar, SideBar, Footer, StatsCard)
+        │   ├── TopBar.jsx
+        │   ├── SideBar.jsx
+        │   ├── Footer.jsx
+        │   └── StatsCard.jsx
+        ├── Contexts/                # Context khusus BackEnd (jika ada)
+        ├── Data/                    # Data khusus BackEnd
+        ├── Hooks/                   # Hooks khusus BackEnd
+        └── Dashboard/               # Halaman spesifik
+            ├── Dashboard.jsx        # Dipanggil Controller: Inertia::render('BackEnd/Dashboard/Dashboard')
+            └── Sections/            # Bagian-bagian di dalam Dashboard
+                └── OverviewSection.jsx
+```
+
+`Pages/FrontEnd/` menjadi batas area publik. Halaman backend/admin dapat ditambahkan sebagai `Pages/BackEnd/` tanpa bercampur dengan komponen landing page.
+
+## Alur request dan data
+
+1. `routes/web.php` merender komponen Inertia `FrontEnd/Home/Welcome` pada `/`.
+2. `resources/js/app.jsx` menemukan page melalui glob `./Pages/**/*.jsx` dengan pengecualian folder helper FrontEnd, lalu membungkus seluruh page dengan `LanguageProvider`, `AlertProvider`, dan `ThemeProvider`.
+3. `LanguageProvider` memilih locale `en` secara default, memuat preferensi `pcinu-osaka-language` dari `localStorage`, dan menyediakan copy statis bagi komponen lewat `useLanguage()`.
+4. Setiap locale memiliki berkas sendiri di `resources/js/Data/`; `index.js` mengekspos registry bahasa dan copy pilihan pengalaman hero. URL foto dummy juga dikelola di folder `Data/`.
+5. `Welcome.jsx` menggabungkan komponen section. Seluruh menu menggunakan anchor dalam halaman utama.
+6. `ThemeProvider` mengatur class `dark` dan `color-scheme` pada elemen root. Landing page menggunakan token CSS yang merespons class tersebut.
+
+## Keputusan teknis
+
+- **Pisahkan section dari page composer:** setiap section dapat dirawat/diganti sendiri dan layout page tetap ringkas.
+- **Pisahkan locale:** copy EN, ID, dan JA berkembang secara mandiri tanpa satu dictionary multilingual yang menumpuk.
+- **Anchor internal:** memenuhi navigasi navbar tanpa membuat halaman baru dan tetap bekerja sebagai progressive enhancement.
+
+## Batasan dan langkah integrasi
+
+- Theme toggle global yang ada pada aplikasi tetap dikelola oleh `ThemeContext`.

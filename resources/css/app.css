@@ -1,0 +1,374 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    /* Notasi Warna Resmi NU (PCINU Osaka) */
+    --nu-white: #ffffff;
+    --nu-green: #006838;
+    --nu-gold: #e4c05e;
+    --nu-brown: #8b5e3c;
+
+    /* Token Warna Sistem Desain (Referensi pcinujepang.org + Notasi Warna NU) */
+    --paper-0: #ffffff;
+    --paper-100: #f3f5f1;
+    --paper-200: #e5eae3;
+    --ink-900: #14231b;
+    --ink-600: #4f5c54;
+    --ink-500: #6b756e;
+    --green-500: #007433;
+    --green-600: #005c28;
+    --green-700: #00471f;
+
+    /* Token Tema Terang (Default) */
+    --surface-bg: var(--paper-100);
+    --surface-sunken: var(--paper-200);
+    --surface-card: var(--paper-0);
+    --surface-text: var(--ink-900);
+    --surface-text-muted: var(--ink-600);
+    --surface-border: rgba(107, 117, 110, 0.3);
+    --link-green: var(--green-600);
+
+    /* Tipografi */
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', Meiryo, 'Noto Sans JP', sans-serif;
+
+    /* Radius Sudut */
+    --radius-none: 0px;
+    --radius-pill: 999px;
+}
+
+.dark {
+    --surface-bg: #0f1011;
+    --surface-sunken: #18261e;
+    --surface-card: #14231b;
+    --surface-text: #ffffff;
+    --surface-text-muted: #d5e8da;
+    --surface-border: rgba(107, 117, 110, 0.5);
+    --link-green: #e4c05e;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--surface-bg);
+    color: var(--surface-text);
+}
+
+.pcinu-page {
+    background-color: var(--surface-bg);
+    color: var(--surface-text);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+}
+
+/* Container 1200px (75rem) sesuai pcinujepang.org */
+.pcinu-container {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: 19px;
+}
+
+@media (min-width: 768px) {
+    .pcinu-container {
+        padding-inline: 31px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .pcinu-container {
+        padding-inline: 40px;
+    }
+}
+
+/* Jarak antar section sesuai pcinujepang.org */
+.pcinu-home-section {
+    padding-top: clamp(4.5rem, 1.5rem + 9vw, 10rem);
+}
+
+/* Skala Tipografi Sesuai DESIGN.md & pcinujepang.org */
+.pcinu-hero-title {
+    font-family: var(--font-sans);
+    font-size: clamp(3.25rem, 1rem + 9vw, 9rem);
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+}
+
+.pcinu-section-title {
+    font-family: var(--font-sans);
+    font-size: clamp(2rem, 1.15rem + 3vw, 3.75rem);
+    font-weight: 750;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+}
+
+.pcinu-heading-md {
+    font-family: var(--font-sans);
+    font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.125rem);
+    font-weight: 750;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+}
+
+.pcinu-heading-sm {
+    font-family: var(--font-sans);
+    font-size: 24px;
+    font-weight: 750;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+}
+
+.pcinu-heading-xs {
+    font-family: var(--font-sans);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+}
+
+.pcinu-body-lg {
+    font-family: var(--font-sans);
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+.pcinu-meta {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+/* Header Overlay Transparan di Atas Hero */
+.site-header {
+    position: absolute;
+    top: 0;
+    inset-inline: 0;
+    z-index: 30;
+    color: var(--nu-white);
+    background: linear-gradient(to bottom, rgba(10, 18, 14, 0.72), rgba(10, 18, 14, 0));
+}
+
+/* Hero Overlay & Crossfade */
+.pcinu-hero-overlay {
+    background: linear-gradient(
+        to top,
+        rgba(10, 18, 14, 0.86) 0%,
+        rgba(10, 18, 14, 0.5) 45%,
+        rgba(10, 18, 14, 0.28) 100%
+    );
+}
+
+/* Tombol Pill Putih Utama (Hero CTA) */
+.pcinu-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 8px 32px;
+    border-radius: var(--radius-pill);
+    background-color: var(--nu-white);
+    color: var(--green-700);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.25;
+    border: none;
+    box-shadow: none;
+    transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+    cursor: pointer;
+}
+
+.pcinu-btn-primary:hover {
+    background-color: var(--nu-gold);
+    color: var(--ink-900);
+    transform: translateY(-1px);
+}
+
+.pcinu-btn-primary:active {
+    transform: scale(0.97);
+}
+
+/* Tombol Pill Hijau NU (Donasi / Salin Rekening) */
+.pcinu-btn-green {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 8px 32px;
+    border-radius: var(--radius-pill);
+    background-color: var(--nu-green);
+    color: var(--nu-white);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.25;
+    border: none;
+    box-shadow: none;
+    transition: background-color 180ms ease, transform 180ms ease;
+    cursor: pointer;
+}
+
+.pcinu-btn-green:hover {
+    background-color: var(--green-500);
+    transform: translateY(-1px);
+}
+
+.pcinu-btn-green:active {
+    transform: scale(0.97);
+}
+
+/* Search Pill Asimetris */
+.pcinu-search-input {
+    height: 44px;
+    border: 1px solid var(--ink-500);
+    border-right: 0;
+    border-radius: 999px 0 0 999px;
+    background-color: var(--nu-white);
+    color: var(--ink-900);
+    padding: 0 16px;
+    font-size: 15px;
+}
+
+.pcinu-search-input:focus {
+    outline: 2px solid var(--nu-gold);
+    outline-offset: -2px;
+}
+
+.pcinu-search-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--nu-green);
+    border-radius: 0 999px 999px 0;
+    background-color: var(--nu-green);
+    color: var(--nu-white);
+    font-size: 15px;
+    font-weight: 600;
+    transition: background-color 180ms ease, transform 180ms ease;
+    cursor: pointer;
+}
+
+.pcinu-search-button:hover {
+    background-color: var(--green-500);
+}
+
+.pcinu-search-button:active {
+    transform: scale(0.97);
+}
+
+/* Kartu & Gambar Tajam 0px Tanpa Shadow */
+.pcinu-sharp-card {
+    border-radius: var(--radius-none);
+    box-shadow: none;
+    transition: transform 220ms ease;
+}
+
+.pcinu-sharp-card:hover .pcinu-card-media {
+    transform: scale(1.04);
+}
+
+.pcinu-card-media {
+    transition: transform 320ms ease;
+}
+
+/* Tautan Editorial Hijau */
+.pcinu-editorial-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--link-green);
+    font-size: 17px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+    transition: transform 180ms ease, color 180ms ease;
+}
+
+.pcinu-editorial-link:hover {
+    transform: translateX(4px);
+    color: var(--green-500);
+}
+
+.dark .pcinu-editorial-link:hover {
+    color: var(--nu-white);
+}
+
+/* Navigasi Utama */
+.pcinu-nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 0;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--nu-white);
+    position: relative;
+    transition: opacity 150ms ease;
+}
+
+.pcinu-nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background-color: var(--nu-white);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 200ms ease;
+}
+
+.pcinu-nav-link:hover::after,
+.pcinu-nav-link[data-active='true']::after {
+    transform: scaleX(1);
+}
+
+.pcinu-nav-link .pcinu-nav-chevron {
+    transition: transform 200ms ease;
+}
+
+.pcinu-nav-link:hover .pcinu-nav-chevron {
+    transform: rotate(180deg);
+}
+
+/* Animasi Ringan Berbasis Transform */
+[data-animate] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 420ms ease, transform 420ms ease;
+}
+
+[data-animate='visible'] {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    [data-animate] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .pcinu-sharp-card:hover .pcinu-card-media,
+    .pcinu-editorial-link:hover,
+    .pcinu-nav-link:hover .pcinu-nav-chevron {
+        transform: none;
+    }
+}
